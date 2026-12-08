@@ -12,8 +12,6 @@ import dev.lumenmc.beacongrid.model.Grid;
 /** All settings, in {@code config/lumenbeacongrid.json}. Every one of them also has a command. */
 public final class GridConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lumenbeacongrid.json");
-	private static final Path LEGACY_FILE = FabricLoader.getInstance().getConfigDir().resolve("beacongrid.json");
 	private static GridConfig instance;
 
 	public boolean enabled = true;
@@ -56,7 +54,8 @@ public final class GridConfig {
 
 	public static GridConfig get() {
 		if (instance == null) {
-			instance = load();
+			Path dir = FabricLoader.getInstance().getConfigDir();
+			instance = load(dir.resolve("lumenbeacongrid.json"), dir.resolve("beacongrid.json"));
 		}
 
 		return instance;
@@ -67,32 +66,44 @@ public final class GridConfig {
 	}
 
 	public void save() {
+		save(FabricLoader.getInstance().getConfigDir().resolve("lumenbeacongrid.json"));
+	}
+
+	private void save(Path file) {
 		try {
-			Files.createDirectories(FILE.getParent());
-			Files.writeString(FILE, GSON.toJson(this), StandardCharsets.UTF_8);
+			Files.createDirectories(file.getParent());
+			Files.writeString(file, GSON.toJson(this), StandardCharsets.UTF_8);
 		} catch (IOException e) {
-			LumenBeaconGridClient.LOGGER.warn("Could not save {}", FILE, e);
+			LumenBeaconGridClient.LOGGER.warn("Could not save {}", file, e);
 		}
 	}
 
-	private static GridConfig load() {
+	static GridConfig load(Path file, Path legacyFile) {
 		GridConfig config = new GridConfig();
-		ConfigMigration.migrateLegacy(LEGACY_FILE, FILE);
+		boolean readable = true;
+		ConfigMigration.migrateLegacy(legacyFile, file);
 
-		if (Files.isRegularFile(FILE)) {
+		if (Files.isRegularFile(file)) {
 			try {
-				GridConfig read = GSON.fromJson(Files.readString(FILE, StandardCharsets.UTF_8), GridConfig.class);
+				GridConfig read = GSON.fromJson(Files.readString(file, StandardCharsets.UTF_8), GridConfig.class);
 
 				if (read != null) {
 					config = read;
 				}
 			} catch (IOException | RuntimeException e) {
-				LumenBeaconGridClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				LumenBeaconGridClient.LOGGER.warn("Could not read {}, using defaults (copy kept as .broken)", file, e);
+				ConfigMigration.keepBroken(file);
+				readable = false;
 			}
 		}
 
 		config.sanitise();
-		config.save();
+
+		// Never write defaults over a file the player still has to fix.
+		if (readable) {
+			config.save(file);
+		}
+
 		return config;
 	}
 
@@ -106,6 +117,10 @@ public final class GridConfig {
 		rangeCells = Math.clamp(rangeCells, 0, 16);
 		maxDistance = Math.clamp(maxDistance, 16, 4096);
 		markerHeight = Math.clamp(markerHeight, 1, 1024);
+		// NaN survives clamp, and Gson refuses to write it.
+		lineWidth = Float.isNaN(lineWidth) ? 2.0f : lineWidth;
+		lineOpacity = Float.isNaN(lineOpacity) ? 0.9f : lineOpacity;
+		fillOpacity = Float.isNaN(fillOpacity) ? 0.12f : fillOpacity;
 		lineWidth = Math.clamp(lineWidth, 0.5f, 8.0f);
 		lineOpacity = Math.clamp(lineOpacity, 0.0f, 1.0f);
 		fillOpacity = Math.clamp(fillOpacity, 0.0f, 1.0f);

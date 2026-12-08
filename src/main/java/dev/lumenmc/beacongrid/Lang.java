@@ -18,7 +18,7 @@ public final class Lang {
 			Map.entry("fixed_y", "Altura fija"),
 			Map.entry("area_corners", "Esquinas del área: x1 z1 / x2 z2"),
 			Map.entry("cover", "Cubrir esta área"),
-			Map.entry("area_missing", "Rellena las dos esquinas (x z, x z)"),
+			Map.entry("area_missing", "Completá las dos esquinas (x z, x z)"),
 			Map.entry("area_result", "%d faros (%d x %d), sobran %d x %d bloques"),
 			Map.entry("overlay", "Superposición"),
 			Map.entry("lines", "Líneas de la cuadrícula"),

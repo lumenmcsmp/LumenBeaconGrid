@@ -24,13 +24,19 @@ Open the settings from Mod Menu, or bind **Open settings** in Controls. Bind **T
 To cover a known rectangle with the fewest beacons, enter two corners and press **Cover this
 area**. It centres the grid on the area and shows the beacon count.
 
-The language (English or Spanish) is a button in the top right of the settings. Everything is also in `config/lumenbeacongrid.json`. Mod Menu is optional.
+The language (English or Spanish) is a button at the bottom of the settings. Everything is also in `config/lumenbeacongrid.json`. Mod Menu is optional.
 
 ## Renamed from BeaconGrid (0.3.0)
 
 The mod id is now `lumenbeacongrid` and it needs LumenUI 0.3.0 (was LeivurUI). On first start `config/beacongrid.json` is copied to `config/lumenbeacongrid.json` (the old file is kept). Key bindings and any saved button positions from the old id are reset.
 
 ## Changelog
+
+### 0.3.2
+
+- An unreadable `config/lumenbeacongrid.json` is no longer replaced with the defaults on start (copy kept as `.broken`).
+- `NaN` in the line settings no longer crashes the game on start.
+- Spanish wording fix.
 
 ### 0.3.1
 

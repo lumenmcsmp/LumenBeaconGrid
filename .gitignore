@@ -50,3 +50,6 @@ __pycache__/
 
 # LeivurUI jar for compiling (copy it from the LeivurUI build, not committed)
 /libs/
+
+# test run logs
+logs/

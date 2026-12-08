@@ -3,6 +3,7 @@ package dev.lumenmc.beacongrid;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,6 +12,14 @@ final class ConfigMigration {
 	private static final Logger LOGGER = LoggerFactory.getLogger("lumenbeacongrid");
 
 	private ConfigMigration() {
+	}
+
+	static void keepBroken(Path file) {
+		try {
+			Files.copy(file, file.resolveSibling(file.getFileName() + ".broken"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			LOGGER.warn("Could not keep a copy of {}", file, e);
+		}
 	}
 
 	static boolean migrateLegacy(Path legacy, Path current) {
