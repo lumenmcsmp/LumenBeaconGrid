@@ -2,7 +2,7 @@
 
 ![LumenBeaconGrid](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/lumenmcsmp/BeaconGrid/issues
+**Report issues to:** https://github.com/lumenmcsmp/LumenBeaconGrid/issues
 
 A small client-side overlay for planning beacon placement for Minecraft 26.3 (Fabric, Java 25).
 It draws a grid of beacon cells on the ground, marks where each beacon goes, and tints the cell
