@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.render;
+package dev.lumenmc.beacongrid.render;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -42,7 +42,7 @@ public final class Pipelines {
 
 	private static RenderPipeline.Builder common(String name, CompareOp depthTest) {
 		return RenderPipeline.builder()
-				.withLocation("pipeline/beacongrid_" + name)
+				.withLocation("pipeline/lumenbeacongrid_" + name)
 				.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
 				.withBindGroupLayout(BindGroupLayouts.PROJECTION)
 				.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
@@ -83,7 +83,7 @@ public final class Pipelines {
 			GpuBuffer indices = shared.getBuffer(state.indexCount());
 			RenderTarget target = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 
-			try (RenderPass pass = encoder.createRenderPass(() -> "beacongrid", target.getColorTextureView(),
+			try (RenderPass pass = encoder.createRenderPass(() -> "lumenbeacongrid", target.getColorTextureView(),
 					Optional.empty(), target.getDepthTextureView(), OptionalDouble.empty())) {
 				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
 				ScissorState scissor = RenderSystem.getScissorStateForRenderTypeDraws();

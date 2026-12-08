@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.render;
+package dev.lumenmc.beacongrid.render;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import org.joml.Matrix4f;

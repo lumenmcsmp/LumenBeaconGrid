@@ -1,16 +1,16 @@
-package xyz.w4ve.beacongrid.client.gui;
+package dev.lumenmc.beacongrid.client.gui;
 
-import dev.leivur.ui.config.ConfigBuilder;
-import dev.leivur.ui.feedback.Toasts;
-import dev.leivur.ui.logic.SliderMapping;
+import dev.lumenmc.ui.config.ConfigBuilder;
+import dev.lumenmc.ui.feedback.Toasts;
+import dev.lumenmc.ui.logic.SliderMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import xyz.w4ve.beacongrid.GridConfig;
-import xyz.w4ve.beacongrid.Lang;
-import xyz.w4ve.beacongrid.model.Grid;
+import dev.lumenmc.beacongrid.GridConfig;
+import dev.lumenmc.beacongrid.Lang;
+import dev.lumenmc.beacongrid.model.Grid;
 
-/** The one settings screen (Mod Menu, or the key in game), built with LeivurUI's ConfigBuilder. */
+/** The one settings screen (Mod Menu, or the key in game), built with LumenUI's ConfigBuilder. */
 public final class SettingsScreen {
 	/** The two corners typed for "cover this area"; not saved, only used by the action. */
 	private static final int[] AREA = new int[4];

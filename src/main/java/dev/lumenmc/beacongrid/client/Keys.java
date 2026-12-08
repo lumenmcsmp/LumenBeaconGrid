@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.client;
+package dev.lumenmc.beacongrid.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -7,22 +7,22 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import xyz.w4ve.beacongrid.BeaconGridClient;
-import xyz.w4ve.beacongrid.GridConfig;
-import xyz.w4ve.beacongrid.Lang;
+import dev.lumenmc.beacongrid.LumenBeaconGridClient;
+import dev.lumenmc.beacongrid.GridConfig;
+import dev.lumenmc.beacongrid.Lang;
 
 public final class Keys {
 	private static final KeyMapping.Category CATEGORY =
-			KeyMapping.Category.register(Identifier.fromNamespaceAndPath(BeaconGridClient.MOD_ID, "beacongrid"));
+			KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenBeaconGridClient.MOD_ID, "lumenbeacongrid"));
 
 	private static final KeyMapping TOGGLE = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.beacongrid.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_J, CATEGORY));
+			new KeyMapping("key.lumenbeacongrid.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_J, CATEGORY));
 	private static final KeyMapping ANCHOR_HERE = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.beacongrid.anchor_here", InputConstants.Type.KEYBOARD,
+			new KeyMapping("key.lumenbeacongrid.anchor_here", InputConstants.Type.KEYBOARD,
 					InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 	private static final KeyMapping SETTINGS = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.beacongrid.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
+			new KeyMapping("key.lumenbeacongrid.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
 
 	private Keys() {
 	}
@@ -41,7 +41,7 @@ public final class Keys {
 		}
 
 		while (SETTINGS.consumeClick()) {
-			xyz.w4ve.beacongrid.client.gui.SettingsScreen.open();
+			dev.lumenmc.beacongrid.client.gui.SettingsScreen.open();
 		}
 
 		while (ANCHOR_HERE.consumeClick()) {

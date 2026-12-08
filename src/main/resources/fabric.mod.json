@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "beacongrid",
+	"id": "lumenbeacongrid",
 	"version": "${version}",
-	"name": "BeaconGrid",
+	"name": "LumenBeaconGrid",
 	"description": "A simple overlay that shows where to place beacons in an efficient grid, for any beacon radius.\n\nReport issues to: https://github.com/lumenmcsmp/BeaconGrid/issues",
 	"authors": [
 		"LumenMC"
@@ -16,10 +16,10 @@
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"xyz.w4ve.beacongrid.BeaconGridClient"
+			"dev.lumenmc.beacongrid.LumenBeaconGridClient"
 		],
 		"modmenu": [
-			"xyz.w4ve.beacongrid.client.gui.ModMenuIntegration"
+			"dev.lumenmc.beacongrid.client.gui.ModMenuIntegration"
 		]
 	},
 	"depends": {
@@ -27,7 +27,7 @@
 		"minecraft": "26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"leivurui": ">=0.1.8"
+		"lumenui": ">=0.3.0"
 	},
-	"icon": "assets/beacongrid/icon.png"
+	"icon": "assets/lumenbeacongrid/icon.png"
 }

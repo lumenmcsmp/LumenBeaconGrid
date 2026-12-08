@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.model;
+package dev.lumenmc.beacongrid.model;
 
 /**
  * A square grid of beacons that covers the plane with no gaps and no overlap.

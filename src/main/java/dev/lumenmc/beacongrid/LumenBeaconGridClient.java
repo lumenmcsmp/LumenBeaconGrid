@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid;
+package dev.lumenmc.beacongrid;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -6,12 +6,12 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import xyz.w4ve.beacongrid.client.GridHud;
-import xyz.w4ve.beacongrid.client.Keys;
-import xyz.w4ve.beacongrid.render.GridRenderer;
+import dev.lumenmc.beacongrid.client.GridHud;
+import dev.lumenmc.beacongrid.client.Keys;
+import dev.lumenmc.beacongrid.render.GridRenderer;
 
-public final class BeaconGridClient implements ClientModInitializer {
-	public static final String MOD_ID = "beacongrid";
+public final class LumenBeaconGridClient implements ClientModInitializer {
+	public static final String MOD_ID = "lumenbeacongrid";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override

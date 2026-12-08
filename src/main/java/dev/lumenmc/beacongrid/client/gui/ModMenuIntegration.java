@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.client.gui;
+package dev.lumenmc.beacongrid.client.gui;
 
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;

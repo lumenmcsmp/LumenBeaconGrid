@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid;
+package dev.lumenmc.beacongrid;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -7,12 +7,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import net.fabricmc.loader.api.FabricLoader;
-import xyz.w4ve.beacongrid.model.Grid;
+import dev.lumenmc.beacongrid.model.Grid;
 
-/** All settings, in {@code config/beacongrid.json}. Every one of them also has a command. */
+/** All settings, in {@code config/lumenbeacongrid.json}. Every one of them also has a command. */
 public final class GridConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("beacongrid.json");
+	private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("lumenbeacongrid.json");
+	private static final Path LEGACY_FILE = FabricLoader.getInstance().getConfigDir().resolve("beacongrid.json");
 	private static GridConfig instance;
 
 	public boolean enabled = true;
@@ -70,12 +71,13 @@ public final class GridConfig {
 			Files.createDirectories(FILE.getParent());
 			Files.writeString(FILE, GSON.toJson(this), StandardCharsets.UTF_8);
 		} catch (IOException e) {
-			BeaconGridClient.LOGGER.warn("Could not save {}", FILE, e);
+			LumenBeaconGridClient.LOGGER.warn("Could not save {}", FILE, e);
 		}
 	}
 
 	private static GridConfig load() {
 		GridConfig config = new GridConfig();
+		ConfigMigration.migrateLegacy(LEGACY_FILE, FILE);
 
 		if (Files.isRegularFile(FILE)) {
 			try {
@@ -85,7 +87,7 @@ public final class GridConfig {
 					config = read;
 				}
 			} catch (IOException | RuntimeException e) {
-				BeaconGridClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
+				LumenBeaconGridClient.LOGGER.warn("Could not read {}, using defaults", FILE, e);
 			}
 		}
 

@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid;
+package dev.lumenmc.beacongrid;
 
 import java.util.Map;
 
@@ -10,7 +10,7 @@ public final class Lang {
 	public static final String[] CODES = { "en", "es" };
 
 	private static final Map<String, String> ES = Map.ofEntries(
-			Map.entry("title", "BeaconGrid"),
+			Map.entry("title", "LumenBeaconGrid"),
 			Map.entry("radius", "Radio del faro  (separación %d)"),
 			Map.entry("position", "Un faro va en X, Z"),
 			Map.entry("at_feet", "Faro donde estoy"),
@@ -32,15 +32,15 @@ public final class Lang {
 			Map.entry("on", "sí"),
 			Map.entry("off", "no"),
 			Map.entry("done", "Hecho"),
-			Map.entry("hud_header", "BeaconGrid  radio %d  separación %d"),
+			Map.entry("hud_header", "LumenBeaconGrid  radio %d  separación %d"),
 			Map.entry("hud_cell", "Celda %d, %d  faro en %d, %d"),
 			Map.entry("hud_offset", "Desfase %d, %d  borde a %d"),
-			Map.entry("msg_on", "BeaconGrid activado"),
-			Map.entry("msg_off", "BeaconGrid desactivado"),
+			Map.entry("msg_on", "LumenBeaconGrid activado"),
+			Map.entry("msg_off", "LumenBeaconGrid desactivado"),
 			Map.entry("msg_anchor", "Posición de faro fijada en %d, %d"));
 
 	private static final Map<String, String> EN = Map.ofEntries(
-			Map.entry("title", "BeaconGrid"),
+			Map.entry("title", "LumenBeaconGrid"),
 			Map.entry("radius", "Beacon radius  (spacing %d)"),
 			Map.entry("position", "A beacon goes at X, Z"),
 			Map.entry("at_feet", "Beacon at my feet"),
@@ -62,11 +62,11 @@ public final class Lang {
 			Map.entry("on", "on"),
 			Map.entry("off", "off"),
 			Map.entry("done", "Done"),
-			Map.entry("hud_header", "BeaconGrid  radius %d  spacing %d"),
+			Map.entry("hud_header", "LumenBeaconGrid  radius %d  spacing %d"),
 			Map.entry("hud_cell", "Cell %d, %d  beacon at %d, %d"),
 			Map.entry("hud_offset", "Offset %d, %d  edge %d away"),
-			Map.entry("msg_on", "BeaconGrid on"),
-			Map.entry("msg_off", "BeaconGrid off"),
+			Map.entry("msg_on", "LumenBeaconGrid on"),
+			Map.entry("msg_off", "LumenBeaconGrid off"),
 			Map.entry("msg_anchor", "Beacon position set at %d, %d"));
 
 	private Lang() {

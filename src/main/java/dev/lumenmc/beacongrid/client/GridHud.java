@@ -1,11 +1,11 @@
-package xyz.w4ve.beacongrid.client;
+package dev.lumenmc.beacongrid.client;
 
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import xyz.w4ve.beacongrid.GridConfig;
-import xyz.w4ve.beacongrid.Lang;
-import xyz.w4ve.beacongrid.model.Grid;
+import dev.lumenmc.beacongrid.GridConfig;
+import dev.lumenmc.beacongrid.Lang;
+import dev.lumenmc.beacongrid.model.Grid;
 
 /** Three lines of text: the grid, where you are in it, and where the nearest beacon goes. */
 public final class GridHud {

@@ -1,4 +1,4 @@
-package xyz.w4ve.beacongrid.render;
+package dev.lumenmc.beacongrid.render;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -9,8 +9,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
-import xyz.w4ve.beacongrid.GridConfig;
-import xyz.w4ve.beacongrid.model.Grid;
+import dev.lumenmc.beacongrid.GridConfig;
+import dev.lumenmc.beacongrid.model.Grid;
 
 /**
  * Draws the grid around the camera: lines on a plane, a column and an outline on each beacon
