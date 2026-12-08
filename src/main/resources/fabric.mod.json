@@ -3,14 +3,14 @@
 	"id": "beacongrid",
 	"version": "${version}",
 	"name": "BeaconGrid",
-	"description": "A simple overlay that shows where to place beacons in an efficient grid, for any beacon radius.\n\nReport issues to: https://github.com/LeivurGargiulo/BeaconGrid/issues",
+	"description": "A simple overlay that shows where to place beacons in an efficient grid, for any beacon radius.\n\nReport issues to: https://github.com/lumenmcsmp/BeaconGrid/issues",
 	"authors": [
-		"LeivurGargiulo"
+		"LumenMC"
 	],
 	"contact": {
-		"homepage": "https://github.com/LeivurGargiulo/BeaconGrid",
-		"sources": "https://github.com/LeivurGargiulo/BeaconGrid",
-		"issues": "https://github.com/LeivurGargiulo/BeaconGrid/issues"
+		"homepage": "https://github.com/lumenmcsmp/BeaconGrid",
+		"sources": "https://github.com/lumenmcsmp/BeaconGrid",
+		"issues": "https://github.com/lumenmcsmp/BeaconGrid/issues"
 	},
 	"license": "MIT",
 	"environment": "client",
