@@ -16,13 +16,13 @@ public final class Keys {
 			KeyMapping.Category.register(Identifier.fromNamespaceAndPath(LumenBeaconGridClient.MOD_ID, "lumenbeacongrid"));
 
 	private static final KeyMapping TOGGLE = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.lumenbeacongrid.toggle", InputConstants.Type.KEYBOARD, InputConstants.KEY_J, CATEGORY));
+			new KeyMapping("key.lumenbeacongrid.toggle", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY));
 	private static final KeyMapping ANCHOR_HERE = KeyMappingHelper.registerKeyMapping(
 			new KeyMapping("key.lumenbeacongrid.anchor_here", InputConstants.Type.KEYBOARD,
 					InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 	private static final KeyMapping SETTINGS = KeyMappingHelper.registerKeyMapping(
-			new KeyMapping("key.lumenbeacongrid.settings", InputConstants.Type.KEYBOARD, InputConstants.KEY_K, CATEGORY));
+			new KeyMapping("key.lumenbeacongrid.settings", InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 	private Keys() {
 	}

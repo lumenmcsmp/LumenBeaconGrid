@@ -15,7 +15,7 @@ the plane with no gaps and no overlap. Vanilla level 4 is `r = 50`, spacing 101.
 
 ## Use
 
-Open the settings from Mod Menu, or press `K` in game. `J` toggles the overlay.
+Open the settings from Mod Menu, or bind **Open settings** in Controls. Bind **Toggle grid overlay** there too. Keybinds are now unbound by default; assign them in Controls.
 
 1. Set the **beacon radius** (vanilla: 20, 30, 40, 50). The spacing is shown next to it.
 2. Stand where one beacon goes and press **Beacon at my feet**, or type the X and Z.
@@ -29,6 +29,12 @@ The language (English or Spanish) is a button in the top right of the settings. 
 ## Renamed from BeaconGrid (0.3.0)
 
 The mod id is now `lumenbeacongrid` and it needs LumenUI 0.3.0 (was LeivurUI). On first start `config/beacongrid.json` is copied to `config/lumenbeacongrid.json` (the old file is kept). Key bindings and any saved button positions from the old id are reset.
+
+## Changelog
+
+### 0.3.1
+
+Keybinds are now unbound by default; assign them in Controls.
 
 ## Build
 
